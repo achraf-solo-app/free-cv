@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free CV &amp; Resume Maker - Download PDF, No Sign-up</title>
+<meta name="description" content="Free resume and CV maker with clean ATS-friendly templates. Build your resume in English, French or Arabic and save it as a PDF. No sign-up, no watermark.">
+<style>
+:root{--c:#0f766e;--bg:#f4f7f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:#1b2b2a}
+header{background:var(--c);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{margin:0;font-size:1.2rem}
+.lang button{background:#fff2;border:1px solid #fff8;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;margin:0 2px}
+.lang button.on{background:#fff;color:var(--c)}
+main{max-width:1200px;margin:auto;padding:14px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px #0001}
+label{display:block;font-size:.85rem;margin:8px 0 3px;font-weight:600}
+input,textarea,select{width:100%;padding:8px;border:1px solid #b9c7c5;border-radius:6px;font:inherit}
+textarea{min-height:70px}
+fieldset{border:1px dashed #b9c7c5;border-radius:8px;margin:10px 0;padding:8px}
+legend{font-weight:700;color:var(--c)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.b{background:var(--c);color:#fff;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font:inherit;margin-top:8px}
+button.b.s{background:#fff;color:var(--c);border:1px solid var(--c)}
+.ad{margin:12px 0;min-height:90px;border:1px dashed #c8d3d1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#9ab;font-size:.75rem}
+#cv{background:#fff;padding:28px;min-height:600px;line-height:1.5;font-size:.92rem}
+#cv h2{margin:0;font-size:1.7rem}
+#cv .ti{color:#555;margin-bottom:6px}
+#cv .ct{font-size:.82rem;color:#444;margin-bottom:12px}
+#cv h3{border-bottom:2px solid var(--c);color:var(--c);margin:16px 0 6px;padding-bottom:2px;font-size:1rem;text-transform:uppercase}
+#cv .it{margin-bottom:8px}#cv .it b{display:block}#cv .it span{color:#666;font-size:.82rem}
+#cv.t2{border-top:12px solid var(--c)}
+#cv.t3 h2,#cv.t3 .ti,#cv.t3 .ct{text-align:center}
+#cv.t3 h3{border:0;text-align:center;letter-spacing:2px}
+#cv img{width:90px;height:90px;object-fit:cover;border-radius:50%;float:inline-end;margin-inline-start:12px}
+footer{text-align:center;padding:20px;font-size:.8rem;color:#567}
+footer a{color:var(--c);margin:0 8px}
+@media print{header,#form,.ad,footer,.noprint{display:none!important}main{display:block;padding:0}.card{box-shadow:none;padding:0}body{background:#fff}#cv{padding:0}}
+</style>
+</head>
+<body>
+<header><h1 data-i="title"></h1><div class="lang"><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="ar">العربية</button></div></header>
+<main>
+<section class="card" id="form">
+<div class="row"><div><label data-i="name"></label><input id="name"></div><div><label data-i="job"></label><input id="job"></div></div>
+<div class="row"><div><label data-i="email"></label><input id="email" type="email"></div><div><label data-i="phone"></label><input id="phone"></div></div>
+<div class="row"><div><label data-i="city"></label><input id="city"></div><div><label data-i="photo"></label><input id="photo" type="file" accept="image/*"></div></div>
+<label data-i="summary"></label><textarea id="summary"></textarea>
+<fieldset><legend data-i="exp"></legend><div id="exps"></div><button class="b s" type="button" id="addExp" data-i="add"></button></fieldset>
+<fieldset><legend data-i="edu"></legend><div id="edus"></div><button class="b s" type="button" id="addEdu" data-i="add"></button></fieldset>
+<label data-i="skills"></label><input id="skills" data-ph="skillsph">
+<label data-i="langs"></label><input id="langs" data-ph="langsph">
+<label data-i="tpl"></label><select id="tpl"><option value="t1">1</option><option value="t2">2</option><option value="t3">3</option></select>
+<div class="ad" id="ad1">Ad</div>
+</section>
+<section>
+<div class="card"><div id="cv"></div></div>
+<div class="noprint"><button class="b" type="button" id="pdf" data-i="pdf"></button> <button class="b s" type="button" id="clear" data-i="clear"></button>
+<p style="font-size:.8rem;color:#567" data-i="hint"></p></div>
+<div class="ad" id="ad2">Ad</div>
+</section>
+</main>
+<footer><a href="privacy.html" data-i="privacy"></a><a href="about.html" data-i="about"></a><div data-i="local"></div></footer>
+<script>
+const T={
+ar:{title:"صانع السيرة الذاتية المجاني",name:"الاسم الكامل",job:"المسمى الوظيفي",email:"البريد الإلكتروني",phone:"الهاتف",city:"المدينة",photo:"صورة (اختياري)",summary:"نبذة عنك",exp:"الخبرة",edu:"التعليم",add:"+ إضافة",skills:"المهارات",skillsph:"افصل بفاصلة",langs:"اللغات",langsph:"العربية، الفرنسية...",tpl:"القالب",pdf:"تحميل PDF (طباعة)",clear:"مسح الكل",hint:"اضغط تحميل ثم اختر «حفظ كـ PDF». بياناتك تبقى في جهازك فقط.",privacy:"سياسة الخصوصية",about:"من نحن",local:"لا يتم رفع بياناتك إلى أي خادم.",role:"المنصب",org:"الشركة / المؤسسة",per:"الفترة",desc:"الوصف",deg:"الشهادة",sch:"المؤسسة",x:"حذف",s_exp:"الخبرة",s_edu:"التعليم",s_sk:"المهارات",s_lg:"اللغات",s_sum:"نبذة",ph:{name:"الاسم",job:"مثال: مساعد مطبخ"}},
+fr:{title:"Créateur de CV gratuit",name:"Nom complet",job:"Poste visé",email:"E-mail",phone:"Téléphone",city:"Ville",photo:"Photo (facultatif)",summary:"Profil",exp:"Expérience",edu:"Formation",add:"+ Ajouter",skills:"Compétences",skillsph:"Séparées par des virgules",langsph:"Arabe, Français...",langs:"Langues",tpl:"Modèle",pdf:"Télécharger en PDF (imprimer)",clear:"Tout effacer",hint:"Cliquez, puis choisissez « Enregistrer au format PDF ». Vos données restent sur votre appareil.",privacy:"Confidentialité",about:"À propos",local:"Vos données ne sont envoyées à aucun serveur.",role:"Poste",org:"Entreprise",per:"Période",desc:"Description",deg:"Diplôme",sch:"Établissement",x:"Supprimer",s_exp:"Expérience",s_edu:"Formation",s_sk:"Compétences",s_lg:"Langues",s_sum:"Profil"},
+en:{title:"Free Resume & CV Maker",name:"Full name",job:"Job title",email:"Email",phone:"Phone",city:"City",photo:"Photo (optional)",summary:"Summary",exp:"Experience",edu:"Education",add:"+ Add",skills:"Skills",skillsph:"Comma separated",langsph:"Arabic, French...",langs:"Languages",tpl:"Template",pdf:"Download PDF (print)",clear:"Clear all",hint:"Click, then choose \"Save as PDF\". Simple layouts that applicant tracking systems (ATS) can read. Your data stays on your device.",privacy:"Privacy",about:"About",local:"Your data is never uploaded to a server.",role:"Role",org:"Company",per:"Period",desc:"Description",deg:"Degree",sch:"School",x:"Remove",s_exp:"Experience",s_edu:"Education",s_sk:"Skills",s_lg:"Languages",s_sum:"Summary"}};
+let L=localStorage.getItem("cvlang")||(navigator.language||"en").slice(0,2);if(L!=="fr"&&L!=="ar")L="en";if(!T[L])L="ar";
+let D=JSON.parse(localStorage.getItem("cvdata")||"null")||{name:"",job:"",email:"",phone:"",city:"",summary:"",skills:"",langs:"",tpl:"t1",photo:"",exp:[{}],edu:[{}]};
+const $=s=>document.querySelector(s),esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function i18n(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
+document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+document.title=t.title;lists();render();}
+function lists(){const t=T[L];
+$("#exps").innerHTML=D.exp.map((e,i)=>`<div><div class="row"><div><label>${t.role}</label><input data-k="exp" data-i2="${i}" data-f="role" value="${esc(e.role)}"></div><div><label>${t.org}</label><input data-k="exp" data-i2="${i}" data-f="org" value="${esc(e.org)}"></div></div><label>${t.per}</label><input data-k="exp" data-i2="${i}" data-f="per" value="${esc(e.per)}"><label>${t.desc}</label><textarea data-k="exp" data-i2="${i}" data-f="desc">${esc(e.desc)}</textarea><button class="b s" type="button" data-rm="exp" data-n="${i}">${t.x}</button></div>`).join("");
+$("#edus").innerHTML=D.edu.map((e,i)=>`<div><div class="row"><div><label>${t.deg}</label><input data-k="edu" data-i2="${i}" data-f="role" value="${esc(e.role)}"></div><div><label>${t.sch}</label><input data-k="edu" data-i2="${i}" data-f="org" value="${esc(e.org)}"></div></div><label>${t.per}</label><input data-k="edu" data-i2="${i}" data-f="per" value="${esc(e.per)}"><button class="b s" type="button" data-rm="edu" data-n="${i}">${t.x}</button></div>`).join("");
+["name","job","email","phone","city","summary","skills","langs"].forEach(k=>$("#"+k).value=D[k]||"");$("#tpl").value=D.tpl;}
+function render(){const t=T[L],cv=$("#cv");cv.className=D.tpl;
+const items=a=>a.filter(e=>e.role||e.org).map(e=>`<div class="it"><b>${esc(e.role)}${e.org?" - "+esc(e.org):""}</b><span>${esc(e.per)}</span>${e.desc?"<div>"+esc(e.desc).replace(/\n/g,"<br>")+"</div>":""}</div>`).join("");
+const ex=items(D.exp),ed=items(D.edu),sk=D.skills.split(/[,،]/).map(s=>s.trim()).filter(Boolean),lg=D.langs.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+cv.innerHTML=(D.photo?`<img src="${D.photo}" alt="">`:"")+`<h2>${esc(D.name)||"&nbsp;"}</h2><div class="ti">${esc(D.job)}</div><div class="ct">${[D.email,D.phone,D.city].filter(Boolean).map(esc).join(" | ")}</div>`+
+(D.summary?`<h3>${t.s_sum}</h3><div>${esc(D.summary).replace(/\n/g,"<br>")}</div>`:"")+(ex?`<h3>${t.s_exp}</h3>${ex}`:"")+(ed?`<h3>${t.s_edu}</h3>${ed}`:"")+(sk.length?`<h3>${t.s_sk}</h3><div>${sk.map(esc).join(" • ")}</div>`:"")+(lg.length?`<h3>${t.s_lg}</h3><div>${lg.map(esc).join(" • ")}</div>`:"");
+try{localStorage.setItem("cvdata",JSON.stringify(D))}catch(e){}}
+document.addEventListener("input",e=>{const x=e.target;if(x.dataset.k){D[x.dataset.k][x.dataset.i2][x.dataset.f]=x.value}else if(["name","job","email","phone","city","summary","skills","langs"].includes(x.id)){D[x.id]=x.value}else if(x.id==="tpl"){D.tpl=x.value}else return;render()});
+document.addEventListener("click",e=>{const x=e.target;if(x.dataset.l){L=x.dataset.l;localStorage.setItem("cvlang",L);i18n()}
+if(x.dataset.rm){D[x.dataset.rm].splice(+x.dataset.n,1);if(!D[x.dataset.rm].length)D[x.dataset.rm].push({});lists();render()}});
+$("#addExp").onclick=()=>{D.exp.push({});lists()};$("#addEdu").onclick=()=>{D.edu.push({});lists()};
+$("#pdf").onclick=()=>print();
+$("#clear").onclick=()=>{if(confirm("?")){localStorage.removeItem("cvdata");location.reload()}};
+$("#photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=200;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);D.photo=c.toDataURL("image/jpeg",.8);render()};im.src=r.result};r.readAsDataURL(f)};
+i18n();
+</script>
+<!-- ADSENSE: after approval, add the AdSense script in <head> and replace #ad1/#ad2 with <ins class="adsbygoogle"> units -->
+</body></html>
